@@ -1,4 +1,18 @@
 
+// ==========================================
+// NOVA AI - CONFIGURATION
+// ==========================================
+
+// Apni API key yahan paste karo
+const API_KEY = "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";
+
+// OpenAI model
+const MODEL = "google/gemma-4-26b-a4b-it";
+
+// ==========================================
+// ELEMENTS
+// ==========================================
+
 const input = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 const messages = document.getElementById("messages");
@@ -9,7 +23,9 @@ const historyList = document.getElementById("historyList");
 let chatHistory = [];
 let conversations = [];
 
+// ==========================================
 // SIDEBAR
+// ==========================================
 
 document.getElementById("closeSidebar").onclick = () => {
   sidebar.classList.add("collapsed");
@@ -19,7 +35,9 @@ document.getElementById("openSidebar").onclick = () => {
   sidebar.classList.remove("collapsed");
 };
 
+// ==========================================
 // NEW CHAT
+// ==========================================
 
 document.getElementById("newChat").onclick = () => {
   chatHistory = [];
@@ -28,20 +46,30 @@ document.getElementById("newChat").onclick = () => {
   input.value = "";
 };
 
+// ==========================================
 // AUTO RESIZE
+// ==========================================
 
 input.addEventListener("input", () => {
   input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 180) + "px";
+  input.style.height =
+    Math.min(input.scrollHeight, 180) + "px";
 });
 
-// SEND MESSAGE
+// ==========================================
+// SEND MESSAGE TO AI
+// ==========================================
 
 async function sendMessage(text) {
 
   text = (text || input.value).trim();
 
   if (!text) return;
+
+  if (!API_KEY || API_KEY === "PASTE_YOUR_API_KEY_HERE") {
+    alert("Please paste your API key in script.js");
+    return;
+  }
 
   input.value = "";
   input.style.height = "auto";
@@ -61,11 +89,15 @@ async function sendMessage(text) {
   }
 
   const typing = document.createElement("div");
+
   typing.className = "typing";
+
   typing.innerHTML = `
     <i class="fa-solid fa-wand-magic-sparkles"></i>
     <div class="typing-dots">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
     NOVA is thinking...
   `;
@@ -75,27 +107,48 @@ async function sendMessage(text) {
 
   try {
 
-    // CONNECT YOUR BACKEND HERE
+    // DIRECT OPENAI API REQUEST
 
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: chatHistory
-      })
-    });
+    const response = await fetch(
+      "https://api.openai.com/v1/chat/completions",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${API_KEY}`
+        },
+
+        body: JSON.stringify({
+          model: MODEL,
+
+          messages: [
+            {
+              role: "system",
+              content: "You are NOVA, a helpful and intelligent AI assistant. Give clear, accurate and friendly answers."
+            },
+            ...chatHistory
+          ],
+
+          temperature: 0.7
+        })
+      }
+    );
 
     if (!response.ok) {
-      throw new Error("API connection failed");
+      const errorData = await response.json();
+      throw new Error(
+        errorData.error?.message || "API request failed"
+      );
     }
 
     const data = await response.json();
 
-    typing.remove();
+    const reply =
+      data.choices?.[0]?.message?.content ||
+      "No response received.";
 
-    const reply = data.reply || "I couldn't generate a response.";
+    typing.remove();
 
     chatHistory.push({
       role: "assistant",
@@ -109,22 +162,27 @@ async function sendMessage(text) {
     typing.remove();
 
     addMessage(
-      "Unable to connect to AI. Please configure your backend API first.",
+      "Error: " + error.message,
       "assistant"
     );
 
     console.error(error);
+
   }
 }
 
+// ==========================================
 // ADD MESSAGE
+// ==========================================
 
 function addMessage(text, role) {
 
   const message = document.createElement("div");
+
   message.className = `message ${role}`;
 
   const avatar = document.createElement("div");
+
   avatar.className = "message-avatar";
 
   avatar.innerHTML = role === "user"
@@ -132,13 +190,18 @@ function addMessage(text, role) {
     : '<i class="fa-solid fa-wand-magic-sparkles"></i>';
 
   const info = document.createElement("div");
+
   info.className = "message-info";
 
   const author = document.createElement("h4");
-  author.textContent = role === "user" ? "You" : "NOVA";
+
+  author.textContent =
+    role === "user" ? "You" : "NOVA";
 
   const content = document.createElement("div");
+
   content.className = "message-text";
+
   content.textContent = text;
 
   info.appendChild(author);
@@ -147,19 +210,28 @@ function addMessage(text, role) {
   if (role === "assistant") {
 
     const copy = document.createElement("button");
+
     copy.className = "copy-message";
-    copy.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+
+    copy.innerHTML =
+      '<i class="fa-regular fa-copy"></i> Copy';
 
     copy.onclick = async () => {
+
       await navigator.clipboard.writeText(text);
-      copy.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+
+      copy.innerHTML =
+        '<i class="fa-solid fa-check"></i> Copied';
 
       setTimeout(() => {
-        copy.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+        copy.innerHTML =
+          '<i class="fa-regular fa-copy"></i> Copy';
       }, 1500);
+
     };
 
     info.appendChild(copy);
+
   }
 
   message.appendChild(avatar);
@@ -168,45 +240,63 @@ function addMessage(text, role) {
   messages.appendChild(message);
 
   scrollToBottom();
+
 }
 
+// ==========================================
 // SCROLL
+// ==========================================
 
 function scrollToBottom() {
+
   const area = document.getElementById("chatArea");
 
   area.scrollTo({
     top: area.scrollHeight,
     behavior: "smooth"
   });
+
 }
 
+// ==========================================
 // SEND BUTTON
+// ==========================================
 
 sendBtn.onclick = () => sendMessage();
 
+// ==========================================
 // ENTER TO SEND
+// ==========================================
 
 input.addEventListener("keydown", e => {
 
   if (e.key === "Enter" && !e.shiftKey) {
+
     e.preventDefault();
+
     sendMessage();
+
   }
 
 });
 
+// ==========================================
 // SUGGESTIONS
+// ==========================================
 
 document.querySelectorAll(".suggestion-card").forEach(card => {
 
   card.addEventListener("click", () => {
+
     sendMessage(card.dataset.prompt);
+
   });
 
 });
 
-// HISTORY
+// ==========================================
+// CHAT HISTORY
+// ==========================================
 
 function updateHistory() {
 
@@ -215,12 +305,15 @@ function updateHistory() {
   conversations.forEach(item => {
 
     const button = document.createElement("button");
+
     button.className = "history-item";
 
     const icon = document.createElement("i");
+
     icon.className = "fa-regular fa-message";
 
     const label = document.createElement("span");
+
     label.textContent = item;
 
     button.appendChild(icon);
@@ -232,7 +325,9 @@ function updateHistory() {
 
 }
 
+// ==========================================
 // VOICE INPUT
+// ==========================================
 
 const voiceBtn = document.getElementById("voiceBtn");
 
@@ -243,24 +338,36 @@ voiceBtn.onclick = () => {
     window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    alert("Voice input is not supported in this browser.");
+
+    alert("Voice input is not supported.");
+
     return;
+
   }
 
   const recognition = new SpeechRecognition();
 
   recognition.lang = "en-US";
+
   recognition.interimResults = false;
 
   recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
+
+    input.value =
+      event.results[0][0].transcript;
+
     input.dispatchEvent(new Event("input"));
+
     input.focus();
+
   };
 
   recognition.onerror = () => {
-    alert("Voice recognition failed. Please try again.");
+
+    alert("Voice recognition failed.");
+
   };
 
   recognition.start();
+
 };
