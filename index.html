@@ -1,0 +1,1211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e8b">
+<title>Sayal Clinic | Dr. Pankaj Sayal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--primary:#087e8b;
+--secondary:#12b8a6;
+--dark:#12313c;
+--text:#36535b;
+--muted:#71858b;
+--light:#eaf7f7;
+--white:#fff;
+--bg:#f7fbfb;
+--border:#e3eeee;
+--shadow:0 15px 45px rgba(18,49,60,.09);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--bg);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+button,input,select,textarea{
+font:inherit;
+}
+
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+.container{
+width:min(1160px,92%);
+margin:auto;
+}
+
+.section-padding{padding:85px 0}
+
+.section-heading{
+max-width:650px;
+margin:0 auto 45px;
+text-align:center;
+}
+
+.section-heading h2{
+font-family:'Outfit',sans-serif;
+font-size:clamp(30px,4vw,43px);
+margin:14px 0;
+}
+
+.section-heading p{
+color:var(--muted);
+line-height:1.8;
+font-size:14px;
+}
+
+.section-tag{
+display:inline-block;
+background:#e1f5f1;
+color:var(--primary);
+padding:9px 16px;
+border-radius:50px;
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:14px 23px;
+border:0;
+border-radius:12px;
+background:var(--primary);
+color:white;
+font-weight:700;
+font-size:14px;
+transition:.25s;
+}
+
+.btn:hover{
+background:#05616b;
+transform:translateY(-2px);
+}
+
+.btn-outline{
+background:transparent;
+color:var(--primary);
+border:1px solid var(--primary);
+}
+
+.btn-outline:hover{color:white}
+
+/* TOPBAR */
+
+.topbar{
+background:var(--dark);
+color:white;
+padding:9px 0;
+font-size:12px;
+}
+
+.topbar-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.topbar-info{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.topbar-info span{
+display:flex;
+gap:7px;
+align-items:center;
+}
+
+/* HEADER */
+
+.header{
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+
+.navbar{
+min-height:78px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand-icon{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;
+border-radius:15px;
+font-size:23px;
+}
+
+.brand-name{
+font-family:'Outfit',sans-serif;
+font-size:22px;
+font-weight:800;
+}
+
+.brand-name small{
+display:block;
+font-family:'DM Sans',sans-serif;
+font-size:9px;
+letter-spacing:2px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:23px;
+}
+
+.nav-links a{
+font-size:13px;
+font-weight:700;
+color:var(--text);
+}
+
+.nav-links a:hover{color:var(--primary)}
+
+.menu-toggle{
+display:none;
+width:43px;
+height:43px;
+border:1px solid var(--border);
+background:white;
+border-radius:11px;
+font-size:19px;
+}
+
+/* HERO */
+
+.hero{
+padding:85px 0;
+background:linear-gradient(120deg,#f1faf8,#e6f5f2);
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:45px;
+align-items:center;
+}
+
+.hero-content h1{
+font-family:'Outfit',sans-serif;
+font-size:clamp(40px,5vw,65px);
+line-height:1.1;
+margin:22px 0;
+}
+
+.hero-content h1 span{color:var(--primary)}
+
+.hero-content p{
+color:var(--muted);
+font-size:15px;
+line-height:1.9;
+}
+
+.hero-buttons{
+display:flex;
+gap:13px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+
+.hero-visual{
+min-height:400px;
+border-radius:30px;
+background:linear-gradient(145deg,#087e8b,#073e4a);
+display:grid;
+place-items:center;
+position:relative;
+overflow:hidden;
+}
+
+.doctor-illustration{
+font-size:145px;
+}
+
+.hero-float{
+position:absolute;
+background:white;
+border-radius:14px;
+padding:14px;
+box-shadow:var(--shadow);
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.hero-float i{
+color:var(--primary);
+font-size:22px;
+}
+
+.hero-float strong{
+display:block;
+font-size:12px;
+}
+
+.hero-float small{
+font-size:10px;
+color:var(--muted);
+}
+
+.float-top{top:25px;left:20px}
+.float-bottom{bottom:25px;right:20px}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+.nav-links{
+display:none;
+position:absolute;
+top:78px;
+left:0;
+width:100%;
+padding:22px 5%;
+background:white;
+flex-direction:column;
+align-items:flex-start;
+box-shadow:var(--shadow);
+}
+
+.nav-links.open{display:flex}
+.menu-toggle{display:grid;place-items:center}
+.hero-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+.section-padding{padding:60px 0}
+.hero{padding:55px 0}
+.hero-content h1{font-size:42px}
+.hero-visual{min-height:290px}
+.doctor-illustration{font-size:110px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<div class="container topbar-inner">
+<div class="topbar-info">
+<span><i class="fa-solid fa-clock"></i> Clinic Consultation</span>
+<span><i class="fa-solid fa-location-dot"></i> Sayal Clinic</span>
+</div>
+</div>
+</div>
+
+<header class="header">
+<div class="container navbar">
+
+<a href="#home" class="brand">
+<div class="brand-icon">
+<i class="fa-solid fa-lungs"></i>
+</div>
+<div class="brand-name">
+SAYAL CLINIC
+<small>RESPIRATORY CARE</small>
+</div>
+</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About Doctor</a>
+<a href="#services">Services</a>
+<a href="#appointment">Appointment</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<button class="menu-toggle" id="menuToggle">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+</div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div class="hero-content">
+
+<span class="section-tag">
+<i class="fa-solid fa-heart-pulse"></i>
+ADVANCED RESPIRATORY CARE
+</span>
+
+<h1>
+Breathe Better.<br>
+Live <span>Healthier.</span>
+</h1>
+
+<p>
+Welcome to Sayal Clinic. Your trusted destination
+for pulmonary and respiratory healthcare with
+Dr. Pankaj Sayal. We focus on professional
+consultation and better respiratory wellness.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#appointment" class="btn">
+<i class="fa-solid fa-calendar-check"></i>
+Book Appointment
+</a>
+
+<a href="#about" class="btn btn-outline">
+<i class="fa-solid fa-user-doctor"></i>
+Meet Your Doctor
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-visual">
+
+<div class="doctor-illustration">👨‍⚕️</div>
+
+<div class="hero-float float-top">
+<i class="fa-solid fa-stethoscope"></i>
+<div>
+<strong>Expert Consultation</strong>
+<small>Professional Healthcare</small>
+</div>
+</div>
+
+<div class="hero-float float-bottom">
+<i class="fa-solid fa-heart-pulse"></i>
+<div>
+<strong>Your Health First</strong>
+<small>Care with Compassion</small>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section style="background:white;padding:25px 0;">
+<div class="container" style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+">
+
+<div style="display:flex;align-items:center;gap:13px;">
+<i class="fa-solid fa-lungs" style="font-size:27px;color:#087e8b"></i>
+<div>
+<strong>Pulmonary Care</strong>
+<p style="font-size:11px;color:#71858b">Respiratory Health</p>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:13px;">
+<i class="fa-solid fa-user-doctor" style="font-size:27px;color:#087e8b"></i>
+<div>
+<strong>Doctor Consultation</strong>
+<p style="font-size:11px;color:#71858b">Patient Focused Care</p>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:13px;">
+<i class="fa-solid fa-calendar-check" style="font-size:27px;color:#087e8b"></i>
+<div>
+<strong>Online Appointment</strong>
+<p style="font-size:11px;color:#71858b">Easy Online Booking</p>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ABOUT DOCTOR -->
+
+<section class="section-padding" id="about" style="background:white;">
+
+<div class="container" style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));
+gap:45px;
+align-items:center;
+">
+
+<div class="about-image" style="
+min-height:350px;
+border-radius:25px;
+background:linear-gradient(145deg,#d9f4ed,#a9ded3);
+display:grid;
+place-items:center;
+position:relative;
+">
+
+<div style="font-size:145px">👨‍⚕️</div>
+
+<div style="
+position:absolute;
+bottom:18px;
+left:18px;
+right:18px;
+background:white;
+padding:17px;
+border-radius:13px;
+">
+
+<strong>Dr. Pankaj Sayal</strong>
+<p style="font-size:12px;color:#71858b;margin-top:5px">
+Pulmonologist | Sayal Clinic
+</p>
+
+</div>
+</div>
+
+<div>
+
+<span class="section-tag">ABOUT THE DOCTOR</span>
+
+<h2 style="
+font-family:'Outfit',sans-serif;
+font-size:clamp(30px,4vw,43px);
+margin:18px 0;
+">
+Your Respiratory Health Is Our Priority
+</h2>
+
+<p style="
+font-size:14px;
+line-height:1.9;
+color:#71858b;
+">
+Welcome to Sayal Clinic, where patients receive
+consultation focused on pulmonary and respiratory
+health. Dr. Pankaj Sayal is dedicated to providing
+professional consultation and personalized
+attention to patients.
+</p>
+
+<div style="margin:25px 0;display:grid;gap:15px;">
+
+<div>
+<i class="fa-solid fa-circle-check" style="color:#12a879"></i>
+Respiratory Health Consultation
+</div>
+
+<div>
+<i class="fa-solid fa-circle-check" style="color:#12a879"></i>
+Patient Focused Approach
+</div>
+
+<div>
+<i class="fa-solid fa-circle-check" style="color:#12a879"></i>
+Online Appointment Booking
+</div>
+
+<div>
+<i class="fa-solid fa-circle-check" style="color:#12a879"></i>
+Organized Appointment Management
+</div>
+
+</div>
+
+<a href="#appointment" class="btn">
+Schedule Appointment
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+
+</div>
+</div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="section-padding" id="services">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-tag">OUR SERVICES</span>
+
+<h2>Respiratory Healthcare Services</h2>
+
+<p>
+Consultation and clinical evaluation for
+various respiratory and pulmonary health concerns.
+</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+gap:22px;
+">
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-lungs"></i>
+</div>
+<h3>Asthma Consultation</h3>
+<p>
+Consultation and evaluation for asthma-related
+symptoms and respiratory concerns.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-wind"></i>
+</div>
+<h3>COPD Consultation</h3>
+<p>
+Professional consultation for chronic obstructive
+pulmonary disease and related concerns.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-head-side-cough"></i>
+</div>
+<h3>Chronic Cough</h3>
+<p>
+Evaluation of persistent cough and other
+respiratory symptoms.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-heart-pulse"></i>
+</div>
+<h3>Breathing Problems</h3>
+<p>
+Consultation for breathlessness and other
+breathing-related difficulties.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-stethoscope"></i>
+</div>
+<h3>Lung Health Checkup</h3>
+<p>
+Respiratory assessment and clinical consultation
+for lung health concerns.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">
+<i class="fa-solid fa-microscope"></i>
+</div>
+<h3>Respiratory Assessment</h3>
+<p>
+Clinical evaluation and guidance for
+respiratory health conditions.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- SERVICES CSS -->
+
+<style>
+
+.about-image{
+overflow:hidden;
+}
+
+.service-card{
+background:white;
+border:1px solid #e3eeee;
+padding:28px;
+border-radius:20px;
+transition:.3s;
+}
+
+.service-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(18,49,60,.09);
+border-color:#b8e4df;
+}
+
+.service-icon{
+width:58px;
+height:58px;
+display:grid;
+place-items:center;
+border-radius:16px;
+background:#e8f7f4;
+color:#087e8b;
+font-size:24px;
+margin-bottom:18px;
+}
+
+.service-card h3{
+font-family:'Outfit',sans-serif;
+font-size:19px;
+margin-bottom:11px;
+}
+
+.service-card p{
+font-size:13px;
+color:#71858b;
+line-height:1.8;
+}
+
+</style>
+
+<script>
+/* ==========================================
+   SAYAL CLINIC - APPOINTMENT SYSTEM
+========================================== */
+
+// IMPORTANT: Change this password before using.
+const ADMIN_PASSWORD = "Sayal@123";
+
+// Local browser storage
+const STORAGE_KEY = "sayal_clinic_appointments_v1";
+
+function getAppointments(){
+ try {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+ } catch(e) {
+  return [];
+ }
+}
+
+function saveAppointments(data){
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getToday(){
+ const d = new Date();
+ const offset = d.getTimezoneOffset();
+ return new Date(d.getTime() - offset * 60000).toISOString().slice(0,10);
+}
+
+function formatDate(date){
+ if(!date) return "";
+ return new Date(date + "T00:00:00").toLocaleDateString("en-IN",{
+  day:"2-digit",month:"short",year:"numeric"
+ });
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+
+document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+
+// Mobile Navigation
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
+ });
+});
+
+// FAQ
+document.querySelectorAll(".faq-question").forEach(question=>{
+ question.addEventListener("click",()=>{
+  question.parentElement.classList.toggle("active");
+ });
+});
+
+// Modal Controls
+function openModal(id){
+ document.getElementById(id).classList.add("show");
+}
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll("[data-close]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  closeModal(btn.dataset.close);
+ });
+});
+
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target === modal) modal.classList.remove("show");
+ });
+});
+
+// Date restriction
+const dateInput = document.getElementById("appointmentDate");
+dateInput.min = getToday();
+
+// Generate date-wise token
+function generateToken(date){
+ const appointments = getAppointments();
+ const dayAppointments = appointments.filter(a=>a.date === date);
+
+ const highest = dayAppointments.reduce((max,a)=>{
+  return Math.max(max, Number(a.token) || 0);
+ },0);
+
+ return highest + 1;
+}
+
+// Appointment Booking
+document.getElementById("appointmentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name = document.getElementById("patientName").value.trim();
+ const phone = document.getElementById("patientPhone").value.trim();
+ const age = document.getElementById("patientAge").value;
+ const gender = document.getElementById("patientGender").value;
+ const date = document.getElementById("appointmentDate").value;
+ const time = document.getElementById("appointmentTime").value;
+ const reason = document.getElementById("patientReason").value.trim();
+
+ const message = document.getElementById("bookingMessage");
+
+ if(!name || !/^[6-9][0-9]{9}$/.test(phone) || !age || !gender || !date || !time){
+  message.innerHTML = '<span style="color:#d33">Please enter valid details in all required fields.</span>';
+  return;
+ }
+
+ if(date < getToday()){
+  message.innerHTML = '<span style="color:#d33">Please select a valid future date.</span>';
+  return;
+ }
+
+ // Avoid duplicate active booking at same date and time
+ const appointments = getAppointments();
+ const duplicate = appointments.some(a =>
+  a.phone === phone &&
+  a.date === date &&
+  a.time === time &&
+  a.status !== "Cancelled"
+ );
+
+ if(duplicate){
+  message.innerHTML = '<span style="color:#d33">You already have an appointment at this date and time.</span>';
+  return;
+ }
+
+ const token = generateToken(date);
+
+ const appointment = {
+  id: "SC" + Date.now() + Math.random().toString(36).slice(2,7),
+  name,
+  phone,
+  age:Number(age),
+  gender,
+  date,
+  time,
+  reason,
+  token,
+  status:"Confirmed",
+  createdAt:new Date().toISOString()
+ };
+
+ appointments.push(appointment);
+
+ try{
+  saveAppointments(appointments);
+ }catch(err){
+  message.innerHTML = '<span style="color:#d33">Unable to save booking. Please check browser storage.</span>';
+  return;
+ }
+
+ message.innerHTML = '<span style="color:green">Appointment booked successfully!</span>';
+
+ showToken(appointment);
+
+ this.reset();
+ dateInput.min = getToday();
+
+ if(document.getElementById("adminPanel").classList.contains("show")){
+  renderAdmin();
+ }
+});
+
+// Token Slip
+function tokenHTML(a){
+ return `
+ <div style="font-family:'DM Sans',Arial,sans-serif;color:#12313c;text-align:center">
+  <div style="font-size:13px;letter-spacing:2px;color:#087e8b;font-weight:800">
+   SAYAL CLINIC
+  </div>
+  <h2 style="font-size:22px;margin:7px 0">Appointment Token</h2>
+  <p style="font-size:12px;color:#64748b">Dr. Pankaj Sayal | Pulmonology</p>
+  <div style="border-top:1px dashed #aaa;margin:17px 0"></div>
+  <p style="font-size:13px;font-weight:700">YOUR TOKEN NUMBER</p>
+  <div class="token-number">${escapeHTML(a.token)}</div>
+  <div style="background:#eaf7f7;padding:9px;border-radius:8px;margin:14px 0">
+   <strong>Appointment Confirmed</strong>
+  </div>
+  <div style="text-align:left;font-size:14px;line-height:2">
+   <div><strong>Patient:</strong> ${escapeHTML(a.name)}</div>
+   <div><strong>Mobile:</strong> ${escapeHTML(a.phone)}</div>
+   <div><strong>Age:</strong> ${escapeHTML(a.age)}</div>
+   <div><strong>Gender:</strong> ${escapeHTML(a.gender)}</div>
+   <div><strong>Date:</strong> ${escapeHTML(formatDate(a.date))}</div>
+   <div><strong>Time:</strong> ${escapeHTML(a.time)}</div>
+   <div><strong>Booking ID:</strong> ${escapeHTML(a.id)}</div>
+  </div>
+  <div style="border-top:1px dashed #aaa;margin:17px 0"></div>
+  <p style="font-size:12px;color:#64748b">Please arrive 10-15 minutes before your appointment.</p>
+  <p style="font-size:11px;color:#64748b;margin-top:8px">Thank you for choosing Sayal Clinic.</p>
+ </div>`;
+}
+
+function showToken(appointment){
+ document.getElementById("tokenContent").innerHTML = `
+  <div id="tokenSlip">
+   <div class="token-card">${tokenHTML(appointment)}</div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:20px">
+   <button class="btn btn-primary" style="flex:1" id="printTokenBtn">
+    <i class="fa-solid fa-print"></i> Print Token
+   </button>
+   <button class="btn btn-outline" style="flex:1" id="closeTokenBtn">Close</button>
+  </div>
+ `;
+
+ document.getElementById("printTokenBtn").onclick = ()=>printToken(appointment);
+ document.getElementById("closeTokenBtn").onclick = ()=>closeModal("tokenModal");
+
+ openModal("tokenModal");
+}
+
+// Print ONLY the token slip
+function printToken(appointment){
+ const printArea = document.getElementById("printToken");
+ document.getElementById("printTokenContent").innerHTML = tokenHTML(appointment);
+ printArea.style.display = "block";
+
+ window.print();
+
+ // Restore page after print dialog
+ setTimeout(()=>{
+  printArea.style.display = "none";
+ },1000);
+}
+
+// Admin Login
+document.getElementById("adminOpen").addEventListener("click",()=>{
+ document.getElementById("adminPassword").value = "";
+ document.getElementById("loginError").textContent = "";
+ openModal("loginModal");
+});
+
+document.getElementById("adminLoginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const password = document.getElementById("adminPassword").value;
+
+ if(password === ADMIN_PASSWORD){
+  closeModal("loginModal");
+  document.getElementById("adminPanel").classList.add("show");
+  renderAdmin();
+ }else{
+  document.getElementById("loginError").textContent = "Incorrect password. Please try again.";
+ }
+});
+
+// Admin Logout
+document.getElementById("adminLogout").addEventListener("click",()=>{
+ document.getElementById("adminPanel").classList.remove("show");
+});
+
+// Admin Dashboard
+function renderAdmin(){
+ const appointments = getAppointments();
+ const today = getToday();
+
+ document.getElementById("todayCount").textContent =
+  appointments.filter(a=>a.date===today && a.status!=="Cancelled").length;
+
+ document.getElementById("totalCount").textContent = appointments.length;
+
+ document.getElementById("upcomingCount").textContent =
+  appointments.filter(a=>a.date>=today && a.status!=="Cancelled").length;
+
+ filterAdminTable();
+}
+
+// Filter Appointments
+document.getElementById("adminSearch").addEventListener("input",filterAdminTable);
+document.getElementById("adminDateFilter").addEventListener("change",filterAdminTable);
+
+document.getElementById("clearFilter").addEventListener("click",()=>{
+ document.getElementById("adminSearch").value="";
+ document.getElementById("adminDateFilter").value="";
+ filterAdminTable();
+});
+
+function filterAdminTable(){
+ const search = document.getElementById("adminSearch").value.toLowerCase().trim();
+ const date = document.getElementById("adminDateFilter").value;
+
+ let appointments = getAppointments();
+
+ appointments = appointments.filter(a=>{
+  const matchesSearch =
+   a.name.toLowerCase().includes(search) ||
+   a.phone.includes(search) ||
+   String(a.token).includes(search);
+
+  const matchesDate = !date || a.date===date;
+
+  return matchesSearch && matchesDate;
+ });
+
+ appointments.sort((a,b)=>{
+  return a.date.localeCompare(b.date) || Number(a.token)-Number(b.token);
+ });
+
+ renderTable(appointments);
+}
+</script>
+
+
+<script>
+// ==========================================
+// ADMIN APPOINTMENT TABLE
+// ==========================================
+
+function renderTable(appointments){
+ const container = document.getElementById("appointmentTable");
+
+ if(!appointments.length){
+  container.innerHTML = `
+   <div class="empty-state">
+    <i class="fa-regular fa-calendar-xmark" style="font-size:35px"></i>
+    <h3 style="margin:12px">No Appointments Found</h3>
+    <p>There are no matching appointments.</p>
+   </div>`;
+  return;
+ }
+
+ container.innerHTML = `
+ <table class="admin-table">
+  <thead>
+   <tr>
+    <th>Token</th>
+    <th>Patient Details</th>
+    <th>Date & Time</th>
+    <th>Status</th>
+    <th>Actions</th>
+   </tr>
+  </thead>
+  <tbody>
+   ${appointments.map(a=>`
+    <tr>
+     <td>
+      <strong style="font-size:20px;color:#087e8b">#${escapeHTML(a.token)}</strong>
+     </td>
+     <td>
+      <strong>${escapeHTML(a.name)}</strong><br>
+      <span style="color:#64748b">${escapeHTML(a.phone)}</span><br>
+      <small>${escapeHTML(a.age)} years / ${escapeHTML(a.gender)}</small>
+     </td>
+     <td>
+      ${escapeHTML(formatDate(a.date))}<br>
+      <small>${escapeHTML(a.time)}</small>
+     </td>
+     <td>
+      <span style="
+       background:${a.status==="Cancelled"?"#feecec":"#e5f8ef"};
+       color:${a.status==="Cancelled"?"#c0392b":"#13834c"};
+       padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700">
+       ${escapeHTML(a.status)}
+      </span>
+     </td>
+     <td>
+      <div class="admin-actions">
+       <button class="small-btn" data-action="print" data-id="${escapeHTML(a.id)}">
+        <i class="fa-solid fa-print"></i> Print
+       </button>
+       ${a.status!=="Cancelled"?`
+       <button class="small-btn danger-btn" data-action="cancel" data-id="${escapeHTML(a.id)}">
+        <i class="fa-solid fa-ban"></i> Cancel
+       </button>`:""}
+       <button class="small-btn danger-btn" data-action="delete" data-id="${escapeHTML(a.id)}">
+        <i class="fa-solid fa-trash"></i>
+       </button>
+      </div>
+     </td>
+    </tr>
+   `).join("")}
+  </tbody>
+ </table>`;
+}
+
+// Admin Table Actions
+document.getElementById("appointmentTable").addEventListener("click",function(e){
+ const button = e.target.closest("button[data-action]");
+ if(!button) return;
+
+ const id = button.dataset.id;
+ const action = button.dataset.action;
+
+ const appointments = getAppointments();
+ const appointment = appointments.find(a=>a.id===id);
+
+ if(!appointment) return;
+
+ if(action==="print"){
+  printToken(appointment);
+ }
+
+ if(action==="cancel"){
+  if(confirm("Are you sure you want to cancel this appointment?")){
+   const updated = appointments.map(a=>
+    a.id===id ? {...a,status:"Cancelled"} : a
+   );
+   saveAppointments(updated);
+   renderAdmin();
+  }
+ }
+
+ if(action==="delete"){
+  if(confirm("Permanently delete this appointment?")){
+   saveAppointments(appointments.filter(a=>a.id!==id));
+   renderAdmin();
+  }
+ }
+});
+
+// ==========================================
+// EXPORT APPOINTMENTS TO CSV
+// ==========================================
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const appointments = getAppointments();
+
+ if(!appointments.length){
+  alert("No appointments available to export.");
+  return;
+ }
+
+ const headers = [
+  "Token Number",
+  "Patient Name",
+  "Mobile",
+  "Age",
+  "Gender",
+  "Date",
+  "Time",
+  "Reason",
+  "Status",
+  "Booking ID"
+ ];
+
+ const rows = appointments.map(a=>[
+  a.token,
+  a.name,
+  a.phone,
+  a.age,
+  a.gender,
+  a.date,
+  a.time,
+  a.reason,
+  a.status,
+  a.id
+ ]);
+
+ const csv = [headers,...rows]
+  .map(row=>row.map(value=>
+   `"${String(value??"").replace(/"/g,'""')}"`
+  ).join(","))
+  .join("\n");
+
+ const blob = new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = "Sayal-Clinic-Appointments.csv";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ URL.revokeObjectURL(url);
+});
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+dateInput.addEventListener("change",()=>{
+ if(dateInput.value < getToday()){
+  alert("Please select today's date or a future date.");
+  dateInput.value="";
+ }
+});
+
+// Prevent past appointment dates
+document.getElementById("appointmentDate").min=getToday();
+
+</script>
+</body>
+</html>
