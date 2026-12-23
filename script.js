@@ -7,7 +7,7 @@
 const API_KEY = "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";
 
 // OpenAI model
-const MODEL = "google/gemma-4-26b-a4b-it";
+const MODEL = "google/gemma-4-26b-a4b-it:free";
 
 // ==========================================
 // ELEMENTS
